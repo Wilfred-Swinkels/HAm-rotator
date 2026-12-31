@@ -26,7 +26,9 @@
         "title": "HAm-rotator options",
         "menu_options": {
           "connection": "Connection",
-          "storm": "Storm",
+          "weather_station": "Wind alarm with weather station (recommended)",
+          "wind_advanced": "Wind alarm - advanced",
+          "storm": "Wind alarm with a single sensor",
           "antenna": "Antenna",
           "presets": "Preset buttons (Park, friends)"
         }
@@ -44,6 +46,47 @@
           "qth_locator": "QTH locator (e.g. JO21QE) — takes priority over the coordinates below",
           "home_latitude": "Home latitude (optional, instead of a QTH locator)",
           "home_longitude": "Home longitude (optional, instead of a QTH locator)"
+        }
+      },
+      "weather_station": {
+        "title": "Weather station",
+        "description": "Pick your weather station. Its wind sensors are found automatically, preferably wind gusts. Only devices with a wind sensor are listed. Leave empty to turn off the wind alarm with weather station.",
+        "data": {
+          "weather_station": "Weather station"
+        }
+      },
+      "wind_gust": {
+        "title": "Wind alarm with weather station",
+        "description": "This station measures gusts. The antenna turns when gusts average above the first limit for a while (10 minutes by default), or immediately on a single gust above the second limit. Check the sensors that were found.",
+        "data": {
+          "wind_sensor": "Wind sensor",
+          "wind_average_limit": "Alarm when gusts average above",
+          "wind_instant_limit": "Turn immediately on a single gust above",
+          "station_direction_entity": "Wind direction sensor",
+          "storm_turn_mode": "Storm turn direction",
+          "storm_azimuth": "Fixed storm position (degrees) - for the Storm button, and when there is no wind direction"
+        }
+      },
+      "wind_speed": {
+        "title": "Wind alarm with weather station",
+        "description": "This station doesn't report gusts, only wind speed. Gusts are therefore estimated on the high side (2.2 times the wind speed on average, 1.5 times for peaks) and averaged over a shorter time, so the alarm comes sooner. The limits below apply to the estimated gusts. Check the sensors that were found.",
+        "data": {
+          "wind_sensor": "Wind sensor",
+          "wind_average_limit": "Alarm when gusts average above",
+          "wind_instant_limit": "Turn immediately on a single gust above",
+          "station_direction_entity": "Wind direction sensor",
+          "storm_turn_mode": "Storm turn direction",
+          "storm_azimuth": "Fixed storm position (degrees) - for the Storm button, and when there is no wind direction"
+        }
+      },
+      "wind_advanced": {
+        "title": "Wind alarm - advanced",
+        "description": "The defaults suit most antennas.",
+        "data": {
+          "wind_window_minutes": "Average gusts over (halved if the station only reports wind speed)",
+          "wind_hold_minutes": "End the alarm only after it has been calm for (average below 80% of the limit)",
+          "wind_turn_margin": "During the alarm, turn again only if the direction shifts by more than",
+          "wind_avg_minutes": "Average wind direction over"
         }
       },
       "storm": {
@@ -88,7 +131,10 @@
       }
     },
     "error": {
-      "invalid_qth_locator": "Invalid QTH locator. Try something like JO21 or JO21QE."
+      "invalid_qth_locator": "Invalid QTH locator. Try something like JO21 or JO21QE.",
+      "no_wind_sensor": "This device has no usable wind sensor. Pick another weather station.",
+      "no_storm_target": "Pick a wind direction sensor or enter a fixed storm position, otherwise the antenna doesn't know where to turn.",
+      "instant_below_average": "This limit must be higher than the limit for the average."
     }
   }
 }

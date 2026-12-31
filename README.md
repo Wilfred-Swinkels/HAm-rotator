@@ -136,10 +136,37 @@ This location is passed to the card automatically via the `number` entity
 unless you deliberately want to override it (see `home_latitude` /
 `home_longitude` below).
 
-## Storm position
+## Wind alarm with a weather station
+
+Open the integration's options and pick **Wind alarm with weather
+station**. Choose your weather station; the wind sensors are found
+automatically and shown for you to check. No helpers or automations needed.
+
+- **Gusts are preferred.** The antenna turns when gusts average above the
+  first limit over 10 minutes, so a single gust doesn't move it. One gust
+  above the second limit turns it immediately, because a squall comes too
+  fast to wait for.
+- **Only wind speed?** Wind speed reads much lower than gusts in the same
+  weather. The gusts are then estimated on the high side (2.2 times the
+  wind speed on average, 1.5 times for peaks) and averaged over half the
+  time, so the alarm comes sooner.
+- **No nervous turning.** The alarm ends after 30 minutes with the average
+  below 80% of the limit. During the alarm the antenna only turns again if
+  the wind shifts by more than 15°. These values are under **Wind alarm -
+  advanced**.
+- If the wind sensor drops out during an alarm, the alarm stays on.
+
+The default limits (25 and 45 km/h) are a starting point. The right values
+depend on your antenna, your mast and how sheltered the weather station is.
+
+## Storm position (single sensor)
+
+This is the simpler alarm without a weather station: it reacts to every
+reading above the threshold. It is only offered while no weather station is
+chosen.
 
 Open the integration's options (**Settings → Devices & services →
-HAm-rotator → ⋮ → Options**) and pick **Storm** from the menu:
+HAm-rotator → ⋮ → Options**) and pick **Wind alarm with a single sensor** from the menu:
 
 - **Storm position azimuth** — fixed fallback: where the antenna turns to
   if no wind direction sensor is configured (below).

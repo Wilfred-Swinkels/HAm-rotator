@@ -8,7 +8,8 @@ world map.
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from collections.abc import Callable
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from homeassistant.config_entries import ConfigEntry
@@ -27,6 +28,18 @@ class HamRotatorRuntimeData:
 
     client: RotatorClient
     tracker: PositionTracker
+    # Averaged wind direction, passed from the sensor to the number entity so
+    # the user doesn't have to link the two by hand.
+    wind_direction_avg: float | None = None
+    wind_direction_avg_listeners: list[Callable[[], None]] = field(
+        default_factory=list
+    )
+
+    def set_wind_direction_avg(self, value: float | None) -> None:
+        """Store the averaged wind direction and tell whoever listens."""
+        self.wind_direction_avg = value
+        for listener in list(self.wind_direction_avg_listeners):
+            listener()
 
 
 async def _async_register_lovelace_resource(hass: HomeAssistant) -> bool:

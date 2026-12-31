@@ -29,6 +29,7 @@ import logging
 import math
 import time
 from collections import deque
+from collections.abc import Callable
 from datetime import timedelta
 
 from homeassistant.components.sensor import SensorEntity
@@ -44,9 +45,13 @@ from homeassistant.helpers.event import (
 from homeassistant.helpers.restore_state import ExtraStoredData, RestoreEntity
 
 from .const import (
+    CONF_STATION_DIRECTION_ENTITY,
+    CONF_WEATHER_STATION,
     CONF_WIND_AVG_MINUTES,
     CONF_WIND_DIRECTION_ENTITY,
+    CONF_WIND_SENSOR,
     CONF_WIND_SPEED_ENTITY,
+    DEFAULT_WIND_DIRECTION_MINUTES,
     DOMAIN,
     WIND_AVG_SUFFIX,
 )
@@ -63,7 +68,10 @@ async def async_setup_entry(
 ) -> None:
     """Set up the wind-direction-average sensor, if configured."""
     runtime = hass.data[DOMAIN][entry.entry_id]
-    source_entity_id = runtime.client.get_option(CONF_WIND_DIRECTION_ENTITY)
+    has_station = bool(runtime.client.get_option(CONF_WEATHER_STATION))
+    source_entity_id = runtime.client.get_option(
+        CONF_STATION_DIRECTION_ENTITY if has_station else CONF_WIND_DIRECTION_ENTITY
+    )
     if not source_entity_id:
         return
 
@@ -71,11 +79,16 @@ async def async_setup_entry(
     try:
         minutes = float(raw_minutes)
     except (TypeError, ValueError):
-        return
+        minutes = 0
     if minutes <= 0:
-        return
+        if not has_station:
+            return
+        # The wind alarm needs an average, so with a station there always is one.
+        minutes = DEFAULT_WIND_DIRECTION_MINUTES
 
-    speed_entity_id = runtime.client.get_option(CONF_WIND_SPEED_ENTITY)
+    speed_entity_id = runtime.client.get_option(
+        CONF_WIND_SENSOR if has_station else CONF_WIND_SPEED_ENTITY
+    )
     async_add_entities(
         [
             WindDirectionAverageSensor(
@@ -85,6 +98,7 @@ async def async_setup_entry(
                 minutes * 60,
                 f"Wind direction ({minutes:g} min average)",
                 WIND_AVG_SUFFIX,
+                runtime.set_wind_direction_avg,
             )
         ]
     )
@@ -124,10 +138,12 @@ class WindDirectionAverageSensor(SensorEntity, RestoreEntity):
         window_seconds: float,
         name: str,
         unique_suffix: str,
+        on_value: Callable[[float | None], None],
     ) -> None:
         self._source_entity_id = source_entity_id
         self._speed_entity_id = speed_entity_id
         self._window_seconds = window_seconds
+        self._on_value = on_value
         self._attr_name = name
         self._attr_unique_id = f"{entry.entry_id}_{unique_suffix}"
         self._attr_device_info = DeviceInfo(
@@ -207,6 +223,10 @@ class WindDirectionAverageSensor(SensorEntity, RestoreEntity):
         self._samples.append((time.monotonic(), degrees, self._current_weight()))
 
     def _recompute(self) -> None:
+        self._update_average()
+        self._on_value(self._attr_native_value)
+
+    def _update_average(self) -> None:
         cutoff = time.monotonic() - self._window_seconds
         while self._samples and self._samples[0][0] < cutoff:
             self._samples.popleft()

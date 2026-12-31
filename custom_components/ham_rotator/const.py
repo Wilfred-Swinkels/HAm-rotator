@@ -24,6 +24,26 @@ CONF_WIND_DIRECTION_AVG_ENTITY = "wind_direction_avg_entity"
 CONF_STORM_TURN_MODE = "storm_turn_mode"
 CONF_WIND_AVG_MINUTES = "wind_avg_minutes"
 
+# Wind alarm based on a weather station. These only apply while a station is
+# configured; without one the plain sensor + threshold options above are used.
+CONF_WEATHER_STATION = "weather_station"
+CONF_WIND_SENSOR = "wind_sensor"
+CONF_WIND_SENSOR_KIND = "wind_sensor_kind"
+CONF_WIND_UNIT = "wind_unit"
+CONF_STATION_DIRECTION_ENTITY = "station_direction_entity"
+CONF_WIND_AVERAGE_LIMIT = "wind_average_limit"
+CONF_WIND_INSTANT_LIMIT = "wind_instant_limit"
+CONF_WIND_WINDOW_MINUTES = "wind_window_minutes"
+CONF_WIND_HOLD_MINUTES = "wind_hold_minutes"
+CONF_WIND_TURN_MARGIN = "wind_turn_margin"
+
+DEFAULT_WIND_AVERAGE_LIMIT_KMH = 25.0
+DEFAULT_WIND_INSTANT_LIMIT_KMH = 45.0
+DEFAULT_WIND_WINDOW_MINUTES = 10.0
+DEFAULT_WIND_HOLD_MINUTES = 30.0
+DEFAULT_WIND_TURN_MARGIN = 15.0
+DEFAULT_WIND_DIRECTION_MINUTES = 10.0
+
 STORM_TURN_MODE_WITH_WIND = "with_wind"
 STORM_TURN_MODE_PERPENDICULAR = "perpendicular"
 
@@ -83,4 +103,4 @@ CARD_URL_BASE = "/ham_rotator_files"
 CARD_FILENAME = "ham-rotator-card.js"
 LAND_DATA_FILENAME = "land-110m.json"
 
-INTEGRATION_VERSION = "2.5.1"
+INTEGRATION_VERSION = "2.6.0"

@@ -138,10 +138,36 @@ Deze locatie wordt automatisch doorgegeven aan de kaart via de
 passen, tenzij je bewust wilt overschrijven (zie `home_latitude` /
 `home_longitude` hieronder).
 
-## Stormstand
+## Windalarm met weerstation
+
+Open de opties van de integratie en kies **Windalarm met weerstation**. Kies
+je weerstation; de windsensoren worden vanzelf gevonden en getoond, zodat je
+ze kunt controleren. Helpers of automatiseringen zijn niet nodig.
+
+- **Windstoten hebben de voorkeur.** De antenne draait als de windstoten over
+  10 minuten gemiddeld boven de eerste grens liggen, dus niet bij elke vlaag.
+  Eén windstoot boven de tweede grens laat haar meteen draaien, omdat een
+  onweersbui te snel komt om te wachten.
+- **Alleen windsnelheid?** Die valt bij hetzelfde weer veel lager uit dan
+  windstoten. De windstoten worden dan ruim geschat (gemiddeld 2,2 en bij
+  pieken 1,5 keer de windsnelheid) en over de halve tijd gemiddeld, zodat
+  het alarm eerder afgaat.
+- **Niet onrustig draaien.** Het alarm gaat uit als het gemiddelde 30 minuten
+  onder 80% van de grens ligt. Tijdens het alarm draait de antenne alleen
+  opnieuw als de wind meer dan 15° draait. Deze waarden staan onder
+  **Windalarm - geavanceerd**.
+- Valt de windsensor tijdens een alarm uit, dan blijft het alarm aan.
+
+De standaardgrenzen (25 en 45 km/u) zijn een beginpunt. De juiste waarden
+hangen af van je antenne, je mast en hoe beschut het weerstation staat.
+
+## Stormstand (losse sensor)
+
+Dit is het eenvoudige alarm zonder weerstation: het reageert op elke meting
+boven de drempel. Je ziet het alleen zolang er geen weerstation is gekozen.
 
 Open de opties van de integratie (**Instellingen → Apparaten & diensten →
-HAm-rotator → ⋮ → Opties**) en kies **Storm** uit het menu:
+HAm-rotator → ⋮ → Opties**) en kies **Windalarm met losse sensor** uit het menu:
 
 - **Stormstand azimuth** — vaste terugval: waar de antenne naartoe draait
   als er geen windrichting-sensor (hieronder) is ingesteld.

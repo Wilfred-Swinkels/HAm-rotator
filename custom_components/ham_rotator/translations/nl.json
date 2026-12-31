@@ -26,7 +26,9 @@
         "title": "HAm-rotator-opties",
         "menu_options": {
           "connection": "Verbinding",
-          "storm": "Storm",
+          "weather_station": "Windalarm met weerstation (aanbevolen)",
+          "wind_advanced": "Windalarm - geavanceerd",
+          "storm": "Windalarm met losse sensor",
           "antenna": "Antenne",
           "presets": "Snelkeuzeknoppen (Park, vrienden)"
         }
@@ -44,6 +46,47 @@
           "qth_locator": "QTH-locator (bv. JO21QE) — heeft voorrang op onderstaande coördinaten",
           "home_latitude": "Thuislocatie breedtegraad (optioneel, i.p.v. QTH-locator)",
           "home_longitude": "Thuislocatie lengtegraad (optioneel, i.p.v. QTH-locator)"
+        }
+      },
+      "weather_station": {
+        "title": "Weerstation",
+        "description": "Kies je weerstation. De plugin zoekt zelf de windsensoren op, bij voorkeur windstoten. Alleen apparaten met een windsensor staan in de lijst. Leeg laten zet het windalarm met weerstation uit.",
+        "data": {
+          "weather_station": "Weerstation"
+        }
+      },
+      "wind_gust": {
+        "title": "Windalarm met weerstation",
+        "description": "Dit station meet windstoten. De antenne draait als de windstoten een tijd lang (standaard 10 minuten) gemiddeld boven de eerste grens liggen, of meteen bij één windstoot boven de tweede grens. Controleer de gevonden sensoren.",
+        "data": {
+          "wind_sensor": "Windsensor",
+          "wind_average_limit": "Alarm als de windstoten gemiddeld hierboven liggen",
+          "wind_instant_limit": "Meteen draaien bij één windstoot boven",
+          "station_direction_entity": "Windrichting-sensor",
+          "storm_turn_mode": "Draairichting bij storm",
+          "storm_azimuth": "Vaste stormstand (graden) - voor de Storm-knop, en als er geen windrichting is"
+        }
+      },
+      "wind_speed": {
+        "title": "Windalarm met weerstation",
+        "description": "Dit station geeft geen windstoten door, alleen windsnelheid. De windstoten worden daarom ruim geschat (gemiddeld 2,2 en bij pieken 1,5 keer de windsnelheid) en over een kortere tijd gemiddeld, zodat het alarm eerder afgaat. De grenzen hieronder gelden voor de geschatte windstoten. Controleer de gevonden sensoren.",
+        "data": {
+          "wind_sensor": "Windsensor",
+          "wind_average_limit": "Alarm als de windstoten gemiddeld hierboven liggen",
+          "wind_instant_limit": "Meteen draaien bij één windstoot boven",
+          "station_direction_entity": "Windrichting-sensor",
+          "storm_turn_mode": "Draairichting bij storm",
+          "storm_azimuth": "Vaste stormstand (graden) - voor de Storm-knop, en als er geen windrichting is"
+        }
+      },
+      "wind_advanced": {
+        "title": "Windalarm - geavanceerd",
+        "description": "De standaardwaarden zijn voor de meeste antennes goed.",
+        "data": {
+          "wind_window_minutes": "Windstoten middelen over (gehalveerd als het station alleen windsnelheid geeft)",
+          "wind_hold_minutes": "Alarm pas uit als het zo lang rustig is (gemiddelde onder 80% van de grens)",
+          "wind_turn_margin": "Tijdens het alarm pas opnieuw draaien als de richting meer verschuift dan",
+          "wind_avg_minutes": "Windrichting middelen over"
         }
       },
       "storm": {
@@ -88,7 +131,10 @@
       }
     },
     "error": {
-      "invalid_qth_locator": "Ongeldige QTH-locator. Gebruik bijvoorbeeld JO21 of JO21QE."
+      "invalid_qth_locator": "Ongeldige QTH-locator. Gebruik bijvoorbeeld JO21 of JO21QE.",
+      "no_wind_sensor": "Dit apparaat heeft geen bruikbare windsensor. Kies een ander weerstation.",
+      "no_storm_target": "Kies een windrichting-sensor of vul een vaste stormstand in, anders weet de antenne niet waarheen.",
+      "instant_below_average": "Deze grens moet hoger zijn dan de grens voor het gemiddelde."
     }
   }
 }
